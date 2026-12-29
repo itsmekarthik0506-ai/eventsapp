@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment                  # What to create
+metadata:
+  name: events-api                # The deployment's name
+  labels:
+    app: events-api
+spec:
+  replicas: 1                     # How many copies to keep running
+  selector:
+    matchLabels:                  # Look after pods with these tags
+      app: events-api
+      ver: v1.0
+  template:                       # The pattern for each pod
+    metadata:
+      labels:                     # The tags put on each pod
+        app: events-api
+        ver: v1.0
+    spec:
+      containers:
+      - name: events-api
+        image: itsmekarthik0506/events-api:v1.0   # Your image on Docker Hub
+        ports:
+        - containerPort: 8082     # The port the API listens on
