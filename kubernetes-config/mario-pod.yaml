@@ -1,0 +1,12 @@
+apiVersion: v1                          # Which version of the Kubernetes rules to use
+kind: Pod                               # What to create: a pod
+metadata:
+  name: supermario-pod                  # The pod's name
+  labels:
+    app: mario                          # The tag a service uses to find it
+spec:                                   # What goes inside the pod
+  containers:
+  - name: supermario-demo               # The container's name
+    image: pengbai/docker-supermario    # The package to download from Docker Hub
+    ports:
+    - containerPort: 8080               # The port the game listens on
