@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: events-web-svc
+  labels:
+    app: events-web-svc
+spec:
+  type: LoadBalancer           # Reachable from outside the cluster
+  selector:                    # Send traffic to the website pods
+    app: events-web
+    ver: v1.0
+  ports:
+  - port: 80                   # The port visitors use
+    targetPort: 8080           # The port the website listens on
+    protocol: TCP

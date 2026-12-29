@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service                  # What to create
+metadata:
+  name: events-api-svc         # The name the website will call
+  labels:
+    app: events-api-svc
+spec:
+  type: ClusterIP              # Reachable only inside the cluster
+  selector:                    # Send traffic to pods with these tags
+    app: events-api
+    ver: v1.0
+  ports:
+  - port: 8082                 # The port on the service
+    targetPort: 8082           # The port on the pod
+    protocol: TCP

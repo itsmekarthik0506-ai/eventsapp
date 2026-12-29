@@ -5,7 +5,7 @@ metadata:
   labels:
     app: events-api
 spec:
-  replicas: 1                     # How many copies to keep running
+  replicas: 1                      # How many copies to keep running
   selector:
     matchLabels:                  # Look after pods with these tags
       app: events-api

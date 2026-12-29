@@ -5,7 +5,7 @@ metadata:
   labels:
     app: events-web
 spec:
-  replicas: 1                # Start with three copies
+  replicas: 1               # Start with three copies
   selector:
     matchLabels:                  # Look after pods with these tags
       app: events-web
@@ -20,4 +20,7 @@ spec:
       - name: events-web
         image: itsmekarthik0506/events-website:v1.0   # Your website image
         ports:
-        - containerPort: 8080     # The port the website listens on
+        - containerPort: 8080     # The port the website listens 
+        env:                                    # Settings passed to the app
+        - name: SERVER
+          value: "http://events-api-svc:8082"   # The API service's name
