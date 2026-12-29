@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: events-web-v2             # Changed: its own name
+  labels:
+    app: events-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: events-web
+      ver: v2.0                   # Changed
+  template:
+    metadata:
+      labels:
+        app: events-web
+        ver: v2.0                 # Changed: must match the one above
+    spec:
+      containers:
+      - name: events-web
+        image: itsmekarthik0506/events-website:v2.0   # Changed
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SERVER
+          value: "http://events-api-svc:8082"
