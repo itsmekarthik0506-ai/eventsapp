@@ -1,0 +1,10 @@
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: default-deny-all-egress
+  namespace: test                 # The visitor's department
+spec:
+  policyTypes:
+  - Egress                        # Traffic going out
+  podSelector: {}                 # Every pod in it
+  egress: []   

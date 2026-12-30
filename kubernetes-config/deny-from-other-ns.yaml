@@ -1,0 +1,11 @@
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  namespace: default                  # The department being protected
+  name: deny-from-other-namespaces
+spec:
+  podSelector:
+    matchLabels: {}                   # Protect every pod in it
+  ingress:                            # Who may come in
+  - from:
+    - podSelector: {}                 # Only pods from the same department
