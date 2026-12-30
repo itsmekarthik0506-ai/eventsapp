@@ -5,7 +5,7 @@ metadata:
   labels:
     app: events-web
 spec:
-  replicas: 2               # Start with four copies
+  replicas: 2                # Start with four copies
   selector:
     matchLabels:                  # Look after pods with these tags
       app: events-web

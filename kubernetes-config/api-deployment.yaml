@@ -1,23 +1,35 @@
 apiVersion: apps/v1
-kind: Deployment                  # What to create
+kind: Deployment
 metadata:
-  name: events-api                # The deployment's name
+  name: events-api
   labels:
     app: events-api
 spec:
-  replicas: 1                      # How many copies to keep running
+  replicas: 1
   selector:
-    matchLabels:                  # Look after pods with these tags
+    matchLabels:
       app: events-api
       ver: v1.0
-  template:                       # The pattern for each pod
+  template:
     metadata:
-      labels:                     # The tags put on each pod
+      labels:
         app: events-api
         ver: v1.0
     spec:
       containers:
       - name: events-api
-        image: itsmekarthik0506/events-api:v1.0   # Your image on Docker Hub
+        image: itsmekarthik0506/events-api:v1.0
         ports:
-        - containerPort: 8082     # The port the API listens on
+        - containerPort: 8082
+        env:                              # New from here down
+        - name: DBHOST                    # Where the database is
+          value: "database-server-mariadb.default"
+        - name: DBUSER                    # Who is signing in
+          value: "root"
+        - name: DBPASSWORD                # Taken from the locked drawer
+          valueFrom:
+            secretKeyRef:
+              name: database-server-mariadb
+              key: mariadb-root-password
+        - name: DBDATABASE                # Which database to use
+          value: "events_db"
