@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job                           # A task that runs once
+metadata:
+  name: db-initializer
+spec:
+  backoffLimit: 4                   # If it fails, retry up to 4 times
+  template:
+    spec:
+      containers:
+      - name: db-init-job
+        image: itsmekarthik0506/events-job:v1.0
+        imagePullPolicy: "Always"
+        env:
+        - name: DBHOST              # The database's address
+          value: "database-server-mariadb"
+        - name: DBUSER              # The database's admin user
+          value: "root"
+        - name: DBPASSWORD          # Taken from the locked drawer
+          valueFrom:
+            secretKeyRef:
+              name: database-server-mariadb
+              key: mariadb-root-password
+      restartPolicy: Never          # Don't start again once finished
